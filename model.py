@@ -64,8 +64,30 @@ def rand(shape, seed=None):
     arr = rng.random(shape).astype(np.float32)
     return LazyBuffer(arr)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+import enum
+def e(self, op):
+    # TODO: apply a unary elementwise op (NEG, RELU, LOG, EXP, SQRT, SIGMOID)
+    name = op.name
+    x = self._np
+    if name == 'NEG':
+        out = -x
+    elif name == 'RELU':
+        out = np.maximum(x,0)
+    elif name == 'LOG':
+        out = np.log(x)
+    elif name == 'EXP':
+        out = np.exp(x)
+    elif name == 'SQRT':
+        out = np.sqrt(x)
+    elif name == 'SIGMOID':
+        out = 1.0 / (1.0 + np.exp(-x))
+    else:
+        raise ValueError(f"Unknown Operation: {name}")
+    
+    return LazyBuffer(out)
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
