@@ -253,8 +253,17 @@ class Exp(Function):
         # TODO: turn the upstream gradient into the gradient w.r.t. the input
         return lazybuffer_binary_e(self.ret, get_binary_op('MUL'), grad_output)
 
-# Step 20 - Sqrt (not yet solved)
-# TODO: implement
+# Step 20 - Sqrt
+class Sqrt(Function):
+    def forward(self, x):
+        # TODO: compute the elementwise square root and cache it for backward
+        self.ret = x.e(get_unary_op('SQRT'))
+        return self.ret
+
+    def backward(self, grad_output):
+        deno = 2*self.ret._np
+        out = grad_output._np/deno
+        return LazyBuffer(out)
 
 # Step 21 - Sigmoid (not yet solved)
 # TODO: implement
