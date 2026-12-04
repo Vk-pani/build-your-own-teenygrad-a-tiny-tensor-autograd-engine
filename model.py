@@ -407,8 +407,21 @@ def expand_function_forward(ctx, x, shape):
     new_shape = tuple(int(d) for d in shape)
     return expand(x, new_shape)
 
-# Step 32 - expand_function_backward (not yet solved)
-# TODO: implement
+# Step 32 - expand_function_backward
+def expand_function_backward(ctx, grad_output):
+    # TODO: Sum grad_output over the broadcast axes back to ctx.input_shape...
+    axes = tuple(
+        i for i, (in_dim, out_dim) 
+        in enumerate(zip(ctx.input_shape, grad_output.shape))
+        if in_dim == 1 and out_dim != 1
+    )
+
+    if axes:
+        grad_output = r(
+            grad_output, get_reduce_op('SUM'), axes
+        )
+    
+    return reshape(grad_output, ctx.input_shape)
 
 # Step 33 - permute_function_forward_backward (not yet solved)
 # TODO: implement
