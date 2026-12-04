@@ -222,14 +222,14 @@ class Neg(Function):
 class Relu(Function):
     def forward(self, x):
         # TODO: apply the rectified linear unit to lazy buffer x and cache the result
-        self.ret = x.e(make_op_enums().RELU)
+        self.ret = x.e(get_unary_op('RELU'))
         return self.ret
         
     def backward(self, grad_output):
         # TODO: route the upstream gradient only through positions that were positive
         zero = LazyBuffer.const(0, self.ret._np.shape)
-        mask = lazybuffer_binary_e(zero, make_op_enums.CMPLT, self.ret)
-        return lazybuffer_binary_e(mask, make_op_enums.MUL, grad_output)
+        mask = lazybuffer_binary_e(zero, get_binary_op('CMPLT'), self.ret)
+        return lazybuffer_binary_e(mask, get_binary_op('MUL'), grad_output)
 
 # Step 18 - Log (not yet solved)
 # TODO: implement
