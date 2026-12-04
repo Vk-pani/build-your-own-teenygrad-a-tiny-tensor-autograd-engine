@@ -314,8 +314,27 @@ class Mul(Function):
         out = (lazybuffer_binary_e(self.y, get_binary_op('MUL'), grad_output) if self.needs_input_grad[0] else None, lazybuffer_binary_e(self.x, get_binary_op('MUL'), grad_output) if self.needs_input_grad[1] else None)
         return tuple(out)
 
-# Step 25 - Div (not yet solved)
-# TODO: implement
+# Step 25 - Div
+class Div(Function):
+    def forward(self, x, y):
+        # TODO: divide LazyBuffer x by y and cache inputs for backward
+        self.x = x
+        self.y = y
+        return LazyBuffer(x._np/y._np)
+
+    def backward(self, grad_output):
+        # TODO: return gradients w.r.t. x and y via the quotient rule
+        grad_x = None
+        grad_y = None
+
+        if self.needs_input_grad[0]:
+            grad_x = LazyBuffer(grad_output._np/self.y._np)
+        
+        if self.needs_input_grad[1]:
+            out = grad_output._np * self.x._np/(self.y._np ** 2)
+            grad_y = LazyBuffer(-out)
+        
+        return grad_x, grad_y
 
 # Step 26 - sum_function_forward (not yet solved)
 # TODO: implement
